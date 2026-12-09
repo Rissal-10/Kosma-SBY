@@ -107,11 +107,9 @@ const moderatePlaceSchema = z.object({
   verifyNow: z.boolean().optional(),
 });
 
-async function startServer() {
-  const app = express();
-  const PORT = Number(process.env.PORT) || 3000;
+export const app = express();
 
-  app.use(express.json({ limit: '8mb' }));
+app.use(express.json({ limit: '8mb' }));
 
   // 1. Campuses
   app.get('/api/campuses', async (_req, res) => {
@@ -495,6 +493,9 @@ async function startServer() {
     }
   });
 
+async function startServer() {
+  const PORT = Number(process.env.PORT) || 3000;
+
   // Vite dev middleware or production static assets
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -516,7 +517,9 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start KosMakan Sby server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start KosMakan Sby server:', err);
+    process.exit(1);
+  });
+}
