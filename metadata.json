@@ -1,0 +1,6 @@
+{
+  "name": "KosMakan Sby",
+  "description": "Peta kos dan tempat makan terjangkau untuk mahasiswa Surabaya — filter harga, fasilitas, dan jarak ke kampus lengkap dengan rute, ulasan terverifikasi, dan moderasi komunitas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
